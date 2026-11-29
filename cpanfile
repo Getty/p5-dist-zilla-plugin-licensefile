@@ -1,3 +1,4 @@
+requires 'perl', '5.022';
 requires 'Dist::Zilla', '6.037';
 requires 'Dist::Zilla::App';
 requires 'Dist::Zilla::Role::FileMunger';
