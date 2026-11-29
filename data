@@ -1,0 +1,24 @@
+---
+claimed_at: 2026-11-29T06:04:48Z
+claimed_by: p5-dist-zilla-plugin-licensefile
+class: standard
+completed: 2026-11-29T06:04:48Z
+created: 2026-11-29T05:59:19Z
+id: 4
+priority: low
+started: 2026-11-29T06:01:16Z
+status: done
+tags:
+- cpanfile
+- smoke
+title: Declare perl 5.22 as minimum, like Dist::Zilla itself
+updated: 2026-11-29T06:04:48Z
+---
+
+The built META.json (0.003, pre-release smoke tarball) declares no runtime perl at all. This is a Dist::Zilla plugin, and Dist::Zilla 6.040 loads Dist::Zilla::Pragmas with `use v5.22.0`, so below 5.22 its prerequisites cannot install: a smoker on an older perl tries, Dist::Zilla fails to configure, and the result is a dependency failure instead of NA. Same cause as k17 on the p5-dist-zilla-plugin-docker-api board (DEPFAIL on perl 5.14 on machamp and machoke). Author-GETTY and PluginBundle-DBIO already declare 5.022.
+
+Done when: cpanfile has requires perl 5.022, the built META.json shows it, Changes says so under {{$NEXT}}.
+
+2026-11-29 06:04 Done: cpanfile requires perl 5.022 (first line), Changes entry under {{$NEXT}}. dzil build: META.json prereqs.runtime.requires perl 5.022. prove -lrv t/ 19 tests pass; dzil test pass (t/30-readme.t and release-changes_has_content.t skipped by dzil test, the latter release-only). Not committed.
+
+Committed as 03c91eb
