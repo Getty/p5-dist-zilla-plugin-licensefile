@@ -1,5 +1,7 @@
 Revision history for Dist-Zilla-Plugin-LicenseFile
 
+{{$NEXT}}
+
 0.003     2026-11-30 23:37:31Z
   - Declare perl 5.022 as the minimum. Dist::Zilla 6.040 loads
     Dist::Zilla::Pragmas with 'use v5.22.0', so below that the

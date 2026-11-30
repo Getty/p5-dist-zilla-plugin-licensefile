@@ -5,7 +5,7 @@ use Dist::Zilla::App -command;
 use Dist::Zilla::Plugin::LicenseFile;
 use Path::Tiny;
 
-our $VERSION = '0.003';
+our $VERSION = '0.004';
 
 =head1 SYNOPSIS
 
